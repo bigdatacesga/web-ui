@@ -1,0 +1,43 @@
+<div class="login-page">
+  <form class="card login-card" (ngSubmit)="login()">
+    <div class="card-header d-flex align-items-start">
+      <h1 class="text-center flex-grow-1 bdcesga">BD|CESGA</h1>
+      <a class="btn-close" [href]="homepage" aria-label="Close"></a>
+    </div>
+
+    <div class="card-body">
+      @if (message()) {
+        <p class="text-danger" role="alert">{{ message() }}</p>
+      }
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          class="form-control form-control-lg"
+          autocomplete="username"
+          title="Use your HPC systems username"
+          [(ngModel)]="user.username"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          class="form-control form-control-lg"
+          autocomplete="current-password"
+          title="Use your HPC systems password"
+          [(ngModel)]="user.password"
+        />
+      </div>
+    </div>
+
+    <div class="card-footer text-end">
+      <a class="btn btn-outline-secondary btn-lg" [href]="homepage">Cancel</a>
+      <button type="submit" class="btn btn-primary btn-lg ms-2">Login</button>
+    </div>
+  </form>
+</div>

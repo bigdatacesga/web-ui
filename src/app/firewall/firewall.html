@@ -1,0 +1,52 @@
+<h1 class="page-header">Firewall</h1>
+
+@if (errorMessage()) {
+  <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<div class="card">
+  <div class="card-header"><i class="fa-solid fa-wrench fa-fw"></i> Firewall Management</div>
+  <div class="card-body">
+    <form class="row g-2 align-items-center mb-4" (ngSubmit)="addRule()">
+      <div class="col-7">
+        <input
+          id="address"
+          name="address"
+          type="text"
+          class="form-control"
+          placeholder="eg. 193.144.34.248"
+          aria-label="Network address"
+          title="Network address eg. 193.144.34.0"
+          [(ngModel)]="newip.address"
+        />
+      </div>
+      <div class="col-auto">/</div>
+      <div class="col">
+        <input
+          id="mask"
+          name="mask"
+          type="text"
+          class="form-control"
+          placeholder="eg. 24"
+          aria-label="Network mask"
+          title="Network mask in CIDR notation, eg. 8, 16, 24, 32"
+          [(ngModel)]="newip.mask"
+        />
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-success" [disabled]="!newip.address.trim()">
+          <i class="fa-solid fa-plus"></i> Add Rule
+        </button>
+      </div>
+    </form>
+
+    <div class="row fw-bold mb-2">
+      <div class="col-5">IP / mask</div>
+      <div class="col-2">Enabled?</div>
+    </div>
+
+    @for (ip of ips(); track ip.id) {
+      <app-iprule-item [iprule]="ip" (removed)="onRemoved(ip)" />
+    }
+  </div>
+</div>

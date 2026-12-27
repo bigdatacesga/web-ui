@@ -1,0 +1,63 @@
+<app-modal heading="Launch New Bigdata Service" (closed)="closed.emit()">
+  <form #form="ngForm" (ngSubmit)="submit()">
+    @if (error()) {
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
+    }
+
+    <h5>Required</h5>
+    <table class="table table-bordered table-striped align-middle">
+      <tbody>
+        @for (option of options().required | keyvalue; track option.key) {
+          <tr>
+            <td>
+              <label class="fw-bold" [for]="'required-' + option.key">{{ option.key }}</label>
+            </td>
+            <td>{{ options().descriptions[option.key] }}</td>
+            <td>
+              <input
+                type="number"
+                class="form-control"
+                required
+                [id]="'required-' + option.key"
+                [name]="'required-' + option.key"
+                [(ngModel)]="required[option.key]"
+              />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h5>Optional</h5>
+    <table class="table table-bordered table-striped align-middle">
+      <tbody>
+        @for (option of options().optional | keyvalue; track option.key) {
+          <tr>
+            <td>
+              <label class="fw-bold" [for]="'optional-' + option.key">{{ option.key }}</label>
+            </td>
+            <td>{{ options().descriptions[option.key] }}</td>
+            <td>
+              <input
+                type="number"
+                class="form-control"
+                [id]="'optional-' + option.key"
+                [name]="'optional-' + option.key"
+                [(ngModel)]="optional[option.key]"
+              />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="text-end">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">
+        Cancel
+      </button>
+      <button type="submit" class="btn btn-success ms-2" [disabled]="form.invalid || submitting()">
+        Launch
+      </button>
+    </div>
+  </form>
+</app-modal>

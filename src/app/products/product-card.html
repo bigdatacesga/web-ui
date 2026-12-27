@@ -1,0 +1,38 @@
+@if (versions()[0]; as first) {
+  <div class="card h-100">
+    @if (first.logo_url) {
+      <img class="card-img-top product-logo" [src]="first.logo_url" [alt]="name()" />
+    } @else {
+      <h5 class="card-header text-uppercase">{{ name() }}</h5>
+    }
+    <div class="card-body">
+      <p class="card-text">{{ first.description }}</p>
+    </div>
+    <div class="card-footer d-flex justify-content-end align-items-center gap-2">
+      <label class="form-label mb-0" [for]="'version-' + name()">Version</label>
+      <select
+        class="form-select w-auto"
+        [id]="'version-' + name()"
+        [ngModel]="selected()"
+        (ngModelChange)="selected.set($event)"
+      >
+        @for (version of versions(); track version.version) {
+          <option [ngValue]="version">{{ version.version }}</option>
+        }
+      </select>
+      @if (selected(); as product) {
+        <button type="button" class="btn btn-success" (click)="launch(product)">Launch</button>
+      }
+    </div>
+  </div>
+
+  @if (options(); as productOptions) {
+    @if (selected(); as product) {
+      <app-launcher
+        [product]="product"
+        [options]="productOptions"
+        (closed)="options.set(undefined)"
+      />
+    }
+  }
+}

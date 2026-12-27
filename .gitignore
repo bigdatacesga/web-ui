@@ -1,8 +1,22 @@
+# Compiled output
+/dist
+/tmp
+/out-tsc
+
+# Node
+/node_modules
+npm-debug.log
+
+# IDEs and editors
+.idea/
+.vscode/
+
+# Miscellaneous
+/.angular/cache
+/coverage
 logs/*
 !.gitkeep
-node_modules/
-bower_components/
-tmp
+
+# System files
 .DS_Store
-.idea
-e2e-tests/npm-debug.log
+Thumbs.db

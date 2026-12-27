@@ -1,0 +1,125 @@
+<nav class="navbar topbar border-bottom px-3">
+  <div class="d-flex align-items-center">
+    <button
+      type="button"
+      class="btn btn-outline-secondary d-md-none me-2"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <a class="navbar-brand bdcesga" routerLink="/">BD|CESGA</a>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    @if (auth.username(); as username) {
+      <span class="d-none d-sm-inline">Logged in as: {{ username }}</span>
+    }
+    <button type="button" class="btn btn-info" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </button>
+  </div>
+</nav>
+
+<div class="shell-body">
+  <nav class="sidebar border-end" [class.open]="menuOpen()" aria-label="Main menu">
+    <ul class="nav flex-column" (click)="menuOpen.set(false)">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
+          <i class="fa-solid fa-gauge fa-fw"></i> Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/hdp" routerLinkActive="active">
+          <i class="fa-solid fa-database fa-fw"></i> Hadoop
+          <span class="badge rounded-pill text-bg-secondary">OLD</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/cdh" routerLinkActive="active">
+          <i class="fa-solid fa-database fa-fw"></i> Hadoop 3
+          <span class="badge rounded-pill text-bg-secondary">NEW</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          [attr.aria-expanded]="paasOpen()"
+          (click)="paasOpen.set(!paasOpen()); $event.stopPropagation()"
+        >
+          <i class="fa-solid fa-server fa-fw"></i> PaaS
+          <i
+            class="fa-solid float-end"
+            [class]="paasOpen() ? 'fa-angle-down' : 'fa-angle-left'"
+          ></i>
+        </button>
+        @if (paasOpen()) {
+          <ul class="nav flex-column nav-second-level">
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/products" routerLinkActive="active">
+                <i class="fa-solid fa-cubes fa-fw"></i> Products
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/clusters" routerLinkActive="active">
+                <i class="fa-solid fa-table-list fa-fw"></i> Clusters
+              </a>
+            </li>
+          </ul>
+        }
+      </li>
+
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          [attr.aria-expanded]="settingsOpen()"
+          (click)="settingsOpen.set(!settingsOpen()); $event.stopPropagation()"
+        >
+          <i class="fa-solid fa-wrench fa-fw"></i> Configuration
+          <i
+            class="fa-solid float-end"
+            [class]="settingsOpen() ? 'fa-angle-down' : 'fa-angle-left'"
+          ></i>
+        </button>
+        @if (settingsOpen()) {
+          <ul class="nav flex-column nav-second-level">
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/sshkeys" routerLinkActive="active">
+                <i class="fa-solid fa-key fa-fw"></i> SSH Keys
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/firewall" routerLinkActive="active">
+                <i class="fa-solid fa-arrows-left-right fa-fw"></i> Firewall
+              </a>
+            </li>
+          </ul>
+        }
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/help" routerLinkActive="active">
+          <i class="fa-solid fa-book fa-fw"></i> Help
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper">
+    @if (notifier.current(); as notification) {
+      <div class="alert alert-dismissible mt-3" [class]="'alert-' + notification.kind" role="alert">
+        {{ notification.text }}
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="notifier.clear()"
+        ></button>
+      </div>
+    }
+    <router-outlet />
+  </main>
+</div>

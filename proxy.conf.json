@@ -1,0 +1,12 @@
+{
+  "/bigdata/api": {
+    "target": "http://hadoop.cesga.es",
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/api": {
+    "target": "http://hadoop.cesga.es",
+    "secure": false,
+    "changeOrigin": false
+  }
+}

@@ -1,0 +1,24 @@
+<div class="card mb-3">
+  <div class="card-body text-break" [class.rule-disabled]="!enabled()">
+    {{ expanded() ? sshkey().pubkey : shortKey() }}
+  </div>
+  <div class="card-footer d-flex flex-wrap align-items-center gap-3">
+    <button type="button" class="btn btn-info" (click)="expanded.set(!expanded())">
+      <i class="fa-solid fa-arrows-up-down"></i> Expand/Shorten Key
+    </button>
+    <div class="form-check form-switch mb-0">
+      <input
+        #checkbox
+        type="checkbox"
+        class="form-check-input"
+        [id]="'key-enabled-' + sshkey().id"
+        [checked]="enabled()"
+        (change)="toggle(checkbox)"
+      />
+      <label class="form-check-label" [for]="'key-enabled-' + sshkey().id">Enabled</label>
+    </div>
+    <button type="button" class="btn btn-danger ms-auto" (click)="removeKey()">
+      <i class="fa-solid fa-trash-can"></i> Remove Key
+    </button>
+  </div>
+</div>

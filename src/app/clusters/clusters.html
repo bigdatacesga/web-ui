@@ -1,0 +1,121 @@
+<div class="d-flex flex-wrap justify-content-end gap-2 my-3">
+  <button type="button" class="btn btn-info" (click)="historyEnabled.set(!historyEnabled())">
+    <i class="fa-solid fa-circle-info"></i> {{ historyEnabled() ? 'Hide' : 'Show' }} History
+  </button>
+  <a class="btn btn-success" routerLink="/products">
+    <i class="fa-solid fa-table-list fa-fw"></i> Launch New Cluster
+  </a>
+  <button type="button" class="btn btn-outline-secondary" (click)="refresh()">
+    <i class="fa-solid fa-rotate"></i> Refresh
+  </button>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger" role="alert">{{ error() }}</div>
+}
+
+<div class="card mb-4">
+  <div class="card-header">Active Clusters</div>
+  <div class="card-body">
+    @if (loading()) {
+      <app-loading />
+    } @else if (clustersActive().length === 0) {
+      <div id="no-active-clusters">
+        <p>Currently there are no active clusters.</p>
+        <p>You can launch a new cluster or review the list of previously run clusters.</p>
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Status</th>
+              <th>Version</th>
+              <th>Id</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cluster of clustersActive(); track cluster.uri) {
+              <tr>
+                <td>{{ cluster.product }}</td>
+                <td>{{ cluster.status }}</td>
+                <td>{{ cluster.version }}</td>
+                <td>{{ cluster.id }}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="selected.set(cluster)"
+                  >
+                    Show Info
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger ms-1"
+                    (click)="destroyInstance(cluster)"
+                  >
+                    Destroy
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+@if (historyEnabled()) {
+  <div class="card mb-4">
+    <div class="card-header">Cluster History</div>
+    <div class="card-body">
+      @if (loading()) {
+        <app-loading />
+      } @else if (clustersInactive().length === 0) {
+        <div id="empty-history">
+          <p>Cluster history is empty.</p>
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Status</th>
+                <th>Version</th>
+                <th>Id</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (cluster of clustersInactive(); track cluster.uri) {
+                <tr>
+                  <td>{{ cluster.product }}</td>
+                  <td>{{ cluster.status }}</td>
+                  <td>{{ cluster.version }}</td>
+                  <td>{{ cluster.id }}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      (click)="selected.set(cluster)"
+                    >
+                      Show Details
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (selected(); as cluster) {
+  <app-cluster-info [cluster]="cluster" (closed)="selected.set(undefined)" />
+}

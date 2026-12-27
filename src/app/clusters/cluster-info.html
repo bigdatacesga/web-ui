@@ -1,0 +1,49 @@
+<app-modal
+  [heading]="cluster().product.toUpperCase() + ' ' + cluster().id"
+  (closed)="closed.emit()"
+>
+  @if (error()) {
+    <div class="alert alert-danger" role="alert">{{ error() }}</div>
+  }
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Node</th>
+          <th>Status</th>
+          <th>CPU</th>
+          <th>Memory (GB)</th>
+          <th>Disks</th>
+          <th>Network address</th>
+          <th>Host</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (node of nodes(); track node.name) {
+          <tr>
+            <td>{{ node.name }}</td>
+            <td
+              [class.table-danger]="node.status === 'error'"
+              [class.table-success]="node.status === 'running'"
+            >
+              {{ node.status }}
+            </td>
+            <td>{{ node.cpu }}</td>
+            <td>{{ node.mem / 1024 | number: '1.1-1' }}</td>
+            <td>
+              @for (disk of node.disks; track $index) {
+                <p class="mb-1">{{ disk.name }}</p>
+              }
+            </td>
+            <td>
+              @for (network of node.networks; track $index) {
+                <p class="mb-1">{{ network.address }}</p>
+              }
+            </td>
+            <td>{{ shortHost(node.host) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</app-modal>

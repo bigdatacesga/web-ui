@@ -6,7 +6,11 @@ Big Data Services Web Portal - User Interface
 
 This project provides the web interface for the services deployed as part of the hadoop on demand project (Cloud, OpenNebula) and the new Big Data services.
 
-The theme is based on the famous Free Bootstrap Theme [SB Admin v2.0 rewritten in AngularJS](https://github.com/start-angular/sb-admin-angular)
+The application is written in [Angular](https://angular.dev) (TypeScript, standalone components and signals) and styled with [Bootstrap 5](https://getbootstrap.com) and [Font Awesome](https://fontawesome.com). The layout follows the Free Bootstrap Theme SB Admin v2.0 used by the previous AngularJS version.
+
+## Requirements
+
+Node.js 22.22 or later (24 LTS recommended) and npm.
 
 ## Install Dependencies
 
@@ -16,98 +20,63 @@ npm install
 
 ## Run the Application together with the REST service
 
-To run the application including a proxy to connect to the REST service:
+To run the application in development mode, with automatic reload and a proxy to the REST services:
 ```
 npm start
 ```
 
-Under the hood this actually runs:
-```
-grunt server
-```
+Now browse to the app at `http://localhost:9001/`.
 
-Start the hadoop-on-demand-rest-jhipster [REST service](https://github.com/javicacheiro/hadoop-on-demand-rest-jhipster) on port 8080 for the cloud services running on OpenNebula.
-
-Start the big-data-rest-api [REST service]() on port 8081 for the big data services running on the new infrastructure.
-
-Now browse to the app at `http://localhost:9001/app/index.html`.
-
-It is also possible to run the angularjs application in standalone mode (without the proxy) with automatic page reload, for that you have to change package.json to use http-server instead of grunt:
-```
-    "start": "http-server -a localhost -p 8000 -c-1",
-```
-
-In this case the app is accessible at `http://localhost:8000/app/index.html`.
+The requests to `/api` (cloud services, [hadoop-on-demand-rest-jhipster](https://github.com/javicacheiro/hadoop-on-demand-rest-jhipster)) and `/bigdata/api` (big data services, big-data-rest-api) are forwarded to the host configured in `proxy.conf.json`. Change the `target` there to use a REST service running locally (eg. `http://localhost:8080`).
 
 ## Prepare files for deployment
+
 ```
-npm run dist
+npm run build
 ```
+
+The files to deploy are generated in `dist/bigdata/browser`. They can be served from any path of a static web server: the application uses relative URLs for its files and hash based routes (eg. `index.html#/clusters`), so no rewrite rules are needed. The REST services must be reachable at `/api` and `/bigdata/api` in the same host.
 
 ## Directory Layout
 
-The project uses the directory layout suggested by [angular-seed](https://github.com/angular/angular-seed)
+```
+public/                     --> static files copied as they are (images, favicon)
+src/
+  index.html                --> main html file of the app
+  main.ts                   --> bootstraps the application
+  styles.css                --> global styles
+  app/
+    app.config.ts           --> providers: router, http client and auth interceptor
+    app.routes.ts           --> routes of the application
+    models.ts               --> types of the data exchanged with the REST services
+    core/                   --> authentication (service and http interceptor) and notifications
+    services/               --> logic to implement the REST calls for all services
+    layout/                 --> top bar and side menu
+    shared/                 --> components shared between views (modal, stat tile, ...)
+    login/                  --> login view
+    dashboard/              --> dashboard view
+    platform/               --> Hadoop platform views (links to the web interfaces of the tools)
+    products/               --> PaaS product catalog and the "launch a cluster" dialog
+    clusters/               --> PaaS clusters view and the cluster details dialog
+    sshkeys/                --> SSH keys management
+    firewall/               --> firewall management
+    help/                   --> help view
+proxy.conf.json             --> proxy to the REST services used in development
+angular.json                --> Angular CLI configuration
+```
 
-```
-app/                                --> all of the source files for the application
-  index.html                        --> app layout file (the main html template file of the app)
-  index-async.html                  --> just like index.html, but loads js files asynchronously
-  app.js                            --> main application module
-  app.css                           --> default stylesheet
-  assets/                           --> app specific js and css files, not managed by bower
-    js/                               --> app specific js files
-    css/                              --> app specific css files
-  components/                       --> all app specific modules
-    menu/                           --> the menu directive
-      menu.js                                --> menu directive that includes topbar and sidebar
-      topbar/                                --> topbar directive
-      sidebar/                               --> sidebar directive
-    stats/                          --> stats directive
-    notifications/                  --> notifications directive
-    wizard_cluster                  --> wizard cluster directive
-    endpoints/                      --> logic to implement the REST calls for all services
-  dashboard/                        --> dashboard view template and logic
-    dashboard.html                    --> the partial template
-    dashboard.js                      --> the controller logic
-    dashboard_test.js                 --> tests of the controller
-  cloud_services/                   --> cloud services (OpenNebula)
-    partials/                           --> elements to implement the "launch a cloud service" wizard
-    cloud_services.html                         --> the partial template
-    cloud_services.js                           --> the controller logic
-  bigdata_services/               --> multi node services view template and logic
-    partials/                           --> elements to implement the "launch a multi service" wizard
-    bigdata_services.html                     --> the partial template
-    bigdata_instances.js                       --> the controller logic
-    bigdata_instances.js                       --> tests of the controller
-karma.conf.js                     --> config file for running unit tests with Karma
-e2e-tests/                        --> end-to-end tests
-  protractor-conf.js                --> Protractor config file
-  scenarios.js                      --> end-to-end scenarios to be run by Protractor
-  
-```
+Tests are placed next to the code they test in `*.spec.ts` files.
 
 ## Running Unit Tests
 
+Unit tests run with [Vitest](https://vitest.dev) through the Angular CLI.
+
+In watch mode:
 ```
 npm test
 ```
 
-## Running end to end tests
-
-First start the server:
+Just once:
 ```
-npm start
+npm run test-single-run
 ```
-
-Then in other console run:
-```
-npm run update-webdriver
-npm run protractor
-```
-
-## Continuous Integration
-
-### Travis CI
-
-We use [Travis CI](http://travis-ci.org) continuous integration service.
-

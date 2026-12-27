@@ -1,0 +1,34 @@
+<h1 class="page-header">SSH Keys</h1>
+
+@if (errorMessage()) {
+  <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+}
+
+<div class="card">
+  <div class="card-header"><i class="fa-solid fa-wrench fa-fw"></i> SSH Keys Management</div>
+  <div class="card-body">
+    <form class="row g-2 mb-4" (ngSubmit)="addKey()">
+      <div class="col">
+        <textarea
+          id="pubkey"
+          name="pubkey"
+          class="form-control pubkey-input"
+          rows="3"
+          placeholder="public key string"
+          aria-label="Public key"
+          title="Paste your public key here"
+          [(ngModel)]="pubkey"
+        ></textarea>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-success" [disabled]="!pubkey.trim()">
+          <i class="fa-solid fa-plus"></i> Add Key
+        </button>
+      </div>
+    </form>
+
+    @for (key of keys(); track key.id) {
+      <app-sshkey-item [sshkey]="key" (removed)="onRemoved(key)" />
+    }
+  </div>
+</div>
